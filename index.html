@@ -334,6 +334,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .rev-trilho::-webkit-scrollbar{height:6px}.rev-trilho::-webkit-scrollbar-thumb{background:#3f3f46;border-radius:3px}.rev-trilho::-webkit-scrollbar-track{background:transparent}
 .rev-trilho{scrollbar-color:#3f3f46 transparent}
 
+.guia{display:flex;flex-direction:column}
+.guia-lista{list-style:none;display:grid;gap:10px;margin-bottom:20px}
+.guia-lista button{width:100%;display:flex;align-items:center;gap:16px;text-align:left;background:#0f0f11;border:1px solid #2f2f35;border-radius:12px;padding:14px 16px;color:#e4e4e7;font:inherit;cursor:pointer;transition:.15s}
+.guia-lista button:hover{border-color:#71717a}
+.guia-lista button.on{border-color:var(--red);background:rgba(225,6,0,.08)}
+.guia-lista b{flex:none;width:58px;height:58px;border-radius:10px;display:grid;place-items:center;font-family:Oswald;font-size:1.25rem;color:#fff;background:#3f3f46}
+.guia-lista li:nth-child(1) b{background:#09090b;border:1px solid #3f3f46}
+.guia-lista li:nth-child(2) b{background:#27272a}
+.guia-lista li:nth-child(3) b{background:#52525b}
+.guia-lista li:nth-child(4) b{background:#a1a1aa;color:#111}
+.guia-lista span{font-size:.88rem;color:var(--mut);line-height:1.45}
+.guia-lista strong{display:block;color:#fff;font-size:.98rem;margin-bottom:2px}
+.guia-selos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.guia-selos span{font-size:.78rem;font-weight:600;color:#d4d4d8;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.guia-selos span::before{content:"✓ ";color:var(--red2)}
+.guia .btn{align-self:flex-start;margin-top:auto}
 @media (max-width:860px){
   .pel-grid{grid-template-columns:1fr}
   .campos{grid-template-columns:1fr}
@@ -581,7 +597,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <div class="wrap">
     <span class="tag reveal">Película solar</span>
     <h2 class="reveal">Escolha a película certa</h2>
-    <div class="pel-grid" style="grid-template-columns:minmax(0,560px)">
+    <div class="pel-grid">
       <div class="pel-card reveal">
         <h3>Simulador de película</h3>
         <p>Escolha a película e veja quanto o vidro escurece.</p>
@@ -595,6 +611,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
           <button type="button" data-luz="5" data-op=".9">G5</button><button type="button" class="on" data-luz="20" data-op=".75">G20</button><button type="button" data-luz="35" data-op=".58">G35</button><button type="button" data-luz="50" data-op=".42">G50</button><button type="button" data-luz="70" data-op=".22">G70</button>
         </div>
         <p class="lei">Pela regra do Contran, o para-brisa e os vidros da frente precisam deixar passar a maior parte da luz. As películas mais escuras vão nos vidros de trás. Na loja a gente indica a certa para cada vidro.</p>
+      </div>
+      <div class="pel-card reveal guia">
+        <h3>Qual película para cada vidro?</h3>
+        <p>Toque numa opção para ver no simulador.</p>
+        <ul class="guia-lista">
+          <li><button type="button" data-g="0"><b>G5</b><span><strong>Máxima privacidade</strong>A mais escura. Para os vidros de trás.</span></button></li>
+          <li><button type="button" data-g="1"><b>G20</b><span><strong>Equilíbrio</strong>Privacidade com boa visão de dentro. A mais pedida nos vidros traseiros.</span></button></li>
+          <li><button type="button" data-g="2"><b>G35</b><span><strong>Escurecimento leve</strong>Reduz o sol e o reflexo sem fechar o carro.</span></button></li>
+          <li><button type="button" data-g="4"><b>G70</b><span><strong>Quase transparente</strong>Controle de calor e de raios UV sem escurecer, como no Fusca do nosso portfólio.</span></button></li>
+        </ul>
+        <div class="guia-selos"><span>Aplicador autorizado 3M</span><span>Corte computadorizado</span><span>NanoCarbon e nano cerâmica</span></div>
+        <a class="btn btn-red" href="#orcamento" id="orcar-pelicula">Orçar minha película</a>
       </div>
     </div>
   </div>
@@ -798,6 +826,19 @@ if (secReels) ioReels.observe(secReels);
     const fim = t.scrollLeft + t.clientWidth >= t.scrollWidth - 5;
     t.scrollTo({left: fim ? 0 : t.scrollLeft + c.offsetWidth + 16, behavior: 'smooth'});
   }, 4500);
+})();
+// guia de películas ligado ao simulador e ao orçamento
+(() => {
+  const g = document.querySelector('.guia-lista'), chips = [...document.querySelectorAll('#sim-chips button')];
+  if (!g || !chips.length) return;
+  const marcar = () => { const atual = chips.findIndex(c => c.classList.contains('on')); g.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.g === atual)); };
+  g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; chips[+b.dataset.g].click(); marcar(); });
+  document.getElementById('sim-chips').addEventListener('click', () => setTimeout(marcar));
+  marcar();
+  document.getElementById('orcar-pelicula')?.addEventListener('click', () => {
+    const b = [...document.querySelectorAll('#orc [data-campo=servico] button')].find(x => x.textContent.trim() === 'Película solar');
+    if (b && !b.classList.contains('on')) b.click();
+  });
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7575ad85cef04e5e9e684d9bafff68e2"}'></script><!-- End Cloudflare Web Analytics -->
