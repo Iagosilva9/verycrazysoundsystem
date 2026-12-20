@@ -257,6 +257,89 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   .since{left:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ===== Atualização dez/2026 ===== */
+
+/* 1. mídia no topo */
+.hero-media{position:absolute;inset:0;overflow:hidden;z-index:0}
+.hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;transform:scale(1.08)}
+.hero-media .on{opacity:.55;animation:kb 7s linear forwards}
+@keyframes kb{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.2) translate(-2%,-2%)}}
+.hero::before{z-index:1}
+.hero .wrap{z-index:2}
+@media (prefers-reduced-motion:reduce){.hero-media .on{animation:none}}
+
+/* 3. aberto agora */
+.aberto{display:inline-flex!important;align-items:center;gap:9px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(24,24,27,.8);font-weight:600;color:#e4e4e7}
+.aberto i{width:10px;height:10px;border-radius:50%;background:#71717a}
+.aberto.sim i{background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:pls 1.8s infinite}
+@keyframes pls{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+
+/* 5. orçamento rápido */
+#orcamento{background:var(--bg2)}
+.orc{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;display:grid;gap:26px;max-width:900px}
+.orc h3{font-size:1rem;letter-spacing:.08em;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.orc h3 b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{background:#0f0f11;border:1px solid #3f3f46;color:#e4e4e7;padding:11px 16px;border-radius:999px;font:600 .92rem Inter,sans-serif;cursor:pointer;transition:.15s}
+.chips button:hover{border-color:#a1a1aa}
+.chips button.on{background:var(--red);border-color:var(--red);color:#fff}
+.campos{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.orc input,.orc textarea{width:100%;background:#0f0f11;border:1px solid #3f3f46;color:#fff;border-radius:10px;padding:13px 14px;font:500 .95rem Inter,sans-serif}
+.orc input:focus,.orc textarea:focus{outline:2px solid var(--red);border-color:transparent}
+.orc .extra[hidden]{display:none}
+.orc .fim{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.orc .aviso{color:var(--mut);font-size:.88rem}
+.orc .erro{color:var(--red2);font-weight:600;font-size:.9rem}
+
+/* 8. faixa chaveiro */
+.chave-faixa{background:linear-gradient(100deg,#1a0605,#2b0806 50%,#1a0605);border-top:1px solid #3b0b08;border-bottom:1px solid #3b0b08}
+.chave-faixa .wrap{display:flex;align-items:center;gap:24px;padding-top:30px;padding-bottom:30px;flex-wrap:wrap}
+.chave-faixa .ic{flex:none;width:58px;height:58px;border-radius:14px;background:var(--red);display:grid;place-items:center}
+.chave-faixa .ic svg{width:30px;height:30px;color:#fff}
+.chave-faixa h3{font-size:clamp(1.3rem,2.6vw,1.8rem)}
+.chave-faixa p{color:#d4d4d8}
+.chave-faixa .btn{margin-left:auto}
+
+/* 2 e 6. película */
+.pel-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:40px}
+.pel-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.pel-card h3{font-size:1.15rem;margin-bottom:6px}
+.pel-card>p{color:var(--mut);font-size:.92rem;margin-bottom:18px}
+.ad{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize}
+.ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad .antes{filter:brightness(1.18) saturate(.75) contrast(.9);clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.ad .linha{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;background:#fff;transform:translateX(-50%);z-index:2}
+.ad .linha::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.ad .rot{position:absolute;bottom:12px;z-index:2;background:rgba(0,0,0,.7);padding:4px 10px;border-radius:5px;font:700 .72rem Inter;letter-spacing:.1em;text-transform:uppercase}
+.ad .rot.a{left:12px}.ad .rot.d{right:12px}
+.sim-vidro{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#000}
+.sim-vidro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sim-vidro .pel{position:absolute;inset:0;background:#050506;transition:opacity .5s}
+.sim-vidro .moldura{position:absolute;inset:0;border:14px solid #0c0c0d;border-radius:12px;box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
+.sim-vidro .info-luz{position:absolute;right:12px;bottom:12px;z-index:2;background:rgba(0,0,0,.75);padding:8px 12px;border-radius:8px;text-align:right}
+.sim-vidro .info-luz b{font-family:Oswald;font-size:1.6rem;line-height:1;display:block}
+.sim-vidro .info-luz span{font-size:.75rem;color:#d4d4d8}
+.pel-card .chips{margin-top:16px}
+.lei{margin-top:14px;font-size:.82rem;color:var(--mut);border-left:3px solid var(--red);padding-left:10px}
+
+/* 7. avaliações */
+.rev-trilho{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding-bottom:10px;scrollbar-width:thin}
+.rev-card{scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;position:relative}
+.rev-card .stars{font-size:1.05rem}
+.rev-card p{color:#d4d4d8;font-size:.95rem;flex:1}
+.rev-card .quem{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9rem}
+.rev-card .quem i{width:36px;height:36px;border-radius:50%;background:#3f3f46;display:grid;place-items:center;font-style:normal}
+.rev-card .quem small{display:block;color:var(--mut);font-weight:500}
+.rev-trilho::-webkit-scrollbar{height:6px}.rev-trilho::-webkit-scrollbar-thumb{background:#3f3f46;border-radius:3px}.rev-trilho::-webkit-scrollbar-track{background:transparent}
+.rev-trilho{scrollbar-color:#3f3f46 transparent}
+
+@media (max-width:860px){
+  .pel-grid{grid-template-columns:1fr}
+  .campos{grid-template-columns:1fr}
+  .chave-faixa .btn{margin-left:0}
+  .orc{padding:22px}
+}
 </style>
 </head>
 <body>
@@ -278,7 +361,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
-    <a class="btn btn-red" href="https://wa.me/5511999186461?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Orçamento</a>
+    <a class="btn btn-red" href="#orcamento">Orçamento</a>
     <button class="burger" aria-label="Abrir menu" onclick="document.getElementById('nav').classList.toggle('open')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
@@ -286,6 +369,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 </header>
 
 <section class="hero">
+  <!-- Fotos dos trabalhos em sequência. Quando chegarem os vídeos, trocar por:
+       <video class="on" autoplay muted loop playsinline poster="img/og-verycrazy.jpg"><source src="video/topo.mp4" type="video/mp4"></video> -->
+  <div class="hero-media" aria-hidden="true">
+    <img class="on" src="img/hilux-sw4.jpg" alt="">
+    <img src="img/audi-q3-chaves.jpg" alt="">
+    <img src="img/s10-ultra-led.jpg" alt="">
+    <img src="img/fusca-pelicula.jpg" alt="">
+    <img src="img/creta-multimidia.jpg" alt="">
+  </div>
   <div class="wrap">
     <div>
       <h1 class="tag">Som automotivo, películas e chaves em Embu das Artes</h1>
@@ -295,9 +387,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <a class="btn btn-red" href="https://wa.me/5511999186461?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4M12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 23.8l6.3-1.6A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5"/></svg>
           Pedir orçamento no WhatsApp</a>
-        <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+        <a class="btn btn-ghost" href="#orcamento">Orçamento rápido</a>
       </div>
       <div class="badges">
+        <div class="aberto" id="aberto"><i></i><span>Seg a sex, 8h45 às 18h</span></div>
         <div><strong>4,8</strong><span class="stars">★★★★★</span><span>69 avaliações no Google</span></div>
         <div><strong>+4 mil</strong><span>seguidores no Instagram</span></div>
       </div>
@@ -361,12 +454,66 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   </div>
 </section>
 
+<section class="sec" id="orcamento">
+  <div class="wrap">
+    <span class="tag reveal">Orçamento rápido</span>
+    <h2 class="reveal">Monte seu pedido em 3 toques</h2>
+    <p class="lead reveal">Escolha o serviço e diga qual é o veículo. A mensagem já vai pronta para o nosso WhatsApp.</p>
+    <form class="orc reveal" id="orc" novalidate>
+      <div>
+        <h3><b>1</b>Qual serviço?</h3>
+        <div class="chips" data-campo="servico">
+          <button type="button">Som automotivo</button><button type="button">Multimídia & câmeras</button><button type="button">Película solar</button><button type="button">Antivandalismo & PPF</button><button type="button">Chaves codificadas</button><button type="button">Acessórios & módulos</button>
+        </div>
+      </div>
+      <div class="extra" data-para="Película solar" hidden>
+        <h3><b>+</b>Quais vidros?</h3>
+        <div class="chips" data-campo="vidros"><button type="button">Todos</button><button type="button">Só os traseiros</button><button type="button">Para-brisa</button><button type="button">Ainda não sei</button></div>
+      </div>
+      <div class="extra" data-para="Chaves codificadas" hidden>
+        <h3><b>+</b>Ainda tem alguma chave funcionando?</h3>
+        <div class="chips" data-campo="chave"><button type="button">Sim, quero uma cópia</button><button type="button">Não, perdi todas</button><button type="button">A chave está com defeito</button></div>
+      </div>
+      <div>
+        <h3><b>2</b>Qual veículo?</h3>
+        <div class="chips" data-campo="veiculo"><button type="button">Carro</button><button type="button">Moto</button><button type="button">Utilitário / caminhonete</button></div>
+      </div>
+      <div>
+        <h3><b>3</b>Modelo e ano</h3>
+        <div class="campos">
+          <input id="orc-modelo" placeholder="Ex.: Nissan Kicks" autocomplete="off" maxlength="60">
+          <input id="orc-ano" placeholder="Ano" inputmode="numeric" maxlength="4">
+        </div>
+        <textarea id="orc-obs" rows="2" maxlength="300" placeholder="Algum detalhe? (opcional)" style="margin-top:12px"></textarea>
+      </div>
+      <div class="fim">
+        <button class="btn btn-red" type="submit">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2"/></svg>
+          Enviar no WhatsApp</button>
+        <span class="aviso">Respondemos em horário comercial.</span>
+        <span class="erro" id="orc-erro" role="alert"></span>
+      </div>
+    </form>
+  </div>
+</section>
+
 <section class="stats">
   <div class="wrap grid">
     <div class="stat reveal"><b data-count="30">0</b><span>Anos de experiência</span></div>
     <div class="stat reveal"><b><span data-count="4.8" data-dec="1">0</span><sup>★</sup></b><span>Nota no Google</span></div>
     <div class="stat reveal"><b><span data-count="4100">0</span><sup>+</sup></b><span>Seguidores</span></div>
     <div class="stat reveal"><b><span data-count="446">0</span><sup>+</sup></b><span>Projetos postados</span></div>
+  </div>
+</section>
+
+<section class="chave-faixa">
+  <div class="wrap">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M17 6l3 3M14.5 8.5l2 2"/></svg></div>
+    <div>
+      <h3>Perdeu a chave do carro ou da moto?</h3>
+      <p>Fazemos cópia, chave canivete, presencial e até quando todas foram perdidas.</p>
+    </div>
+    <a class="btn btn-red" href="https://wa.me/5511999186461?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20a%20chave%20do%20meu%20ve%C3%ADculo." target="_blank" rel="noopener">Chamar agora</a>
   </div>
 </section>
 
@@ -388,6 +535,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <!-- Para usar fotos reais: salve as imagens na pasta img/ com os nomes indicados em data-img -->
     <div class="grid works">
       <article class="work reveal" data-c="pelicula">
+        <div class="ph"><img src="img/hilux-sw4.jpg" alt="Toyota Hilux SW4 Diamond 2025 com película solar G5 e G20, engate removível e módulo de vidro instalados na Very Crazy Sound System" width="640" height="1136" loading="lazy" decoding="async"><span class="cat">Películas</span></div>
+        <div class="bd"><h3>Hilux SW4 Diamond 2025</h3><p>Película solar G5 e G20, engate removível para 2.000 kg e módulo de vidro com rebatimento dos retrovisores.</p></div>
+      </article>
+      <article class="work reveal" data-c="som">
+        <div class="ph"><img src="img/creta-multimidia.jpg" alt="Hyundai Creta 2026 com multimídia 9 polegadas e câmera de ré instaladas em Embu das Artes" width="640" height="1136" loading="lazy" decoding="async"><span class="cat">Som & multimídia</span></div>
+        <div class="bd"><h3>Multimídia no Creta 2026</h3><p>Multimídia 9" com câmera de ré 160° e linhas dinâmicas, comando no volante e conexão sem cabo com Android e iOS.</p></div>
+      </article>
+      <article class="work reveal" data-c="chave">
+        <div class="ph"><img src="img/audi-q3-chaves.jpg" alt="Audi Q3 2013 com chave canivete feita após a perda de todas as chaves" width="640" height="1136" loading="lazy" decoding="async"><span class="cat">Chaves</span></div>
+        <div class="bd"><h3>Todas as chaves perdidas</h3><p>O dono do Audi Q3 perdeu todas as chaves. Fizemos uma chave canivete nova e o carro voltou a rodar.</p></div>
+      </article>
+      <article class="work reveal" data-c="pelicula">
+        <div class="ph"><img src="img/fusca-pelicula.jpg" alt="Volkswagen Fusca com película solar nano cerâmica G70 aplicada" width="640" height="1136" loading="lazy" decoding="async"><span class="cat">Películas</span></div>
+        <div class="bd"><h3>Fusca com nano cerâmica</h3><p>Película G70 transparente, com bloqueio de até 99% dos raios UV e forte controle do calor, sem escurecer o clássico.</p></div>
+      </article>
+      <article class="work reveal" data-c="acessorio">
+        <div class="ph"><img src="img/s10-ultra-led.jpg" alt="Chevrolet S10 com Ultra LED no farol baixo, alto e milha" width="640" height="1136" loading="lazy" decoding="async"><span class="cat">Acessórios</span></div>
+        <div class="bd"><h3>Ultra LED na S10</h3><p>Farol baixo, alto e milha com Ultra LED. Mais visibilidade para quem dirige e para quem vem na outra mão.</p></div>
+      </article>
+      <article class="work reveal" data-c="chave">
+        <div class="ph"><img src="img/hrv-smartkey.jpg" alt="Honda HR-V Touring 2025 com cópia de chave presencial smart key programada" width="640" height="1136" loading="lazy" decoding="async"><span class="cat">Chaves</span></div>
+        <div class="bd"><h3>Smart key do HR-V 2025</h3><p>Cópia da chave presencial com todas as funções: abertura, fechamento, partida remota e porta-malas.</p></div>
+      </article>
+      <article class="work reveal" data-c="pelicula">
         <div class="ph"><img src="img/nissan-kicks-2026.jpg" alt="Nissan Kicks 2026 com película antivandalismo PS12000 e película 3M Color Stable aplicadas na Very Crazy Sound System" width="640" height="1136" loading="lazy" decoding="async"><span class="cat">Películas</span></div>
         <div class="bd"><h3>Antivandalismo + 3M Color Stable</h3><p>Duas camadas: PS12000 antivandalismo nos vidros laterais e 3M Color Stable G5/G15 com tecnologia NanoCarbon.</p></div>
       </article>
@@ -395,37 +566,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <div class="ph"><img src="img/renault-master-2023.jpg" alt="Renault Master 2023 com multimídia CarPlay, som e película solar instalados na Very Crazy Sound System" width="640" height="1136" loading="lazy" decoding="async"><span class="cat">Som & multimídia</span></div>
         <div class="bd"><h3>Utilitário completo</h3><p>Multimídia 10" CarPlay com câmera de ré, triaxiais 6", caixa amplificada 8" 250 W RMS, película G20/G5 e módulo de vidro.</p></div>
       </article>
-      <article class="work reveal" data-c="pelicula">
-        <div class="ph"><img src="img/mercedes-gla.jpg" alt="Mercedes-Benz GLA 250 com película solar NanoCarbon e PPF aplicados em Embu das Artes" width="640" height="1136" loading="lazy" decoding="async"><span class="cat">Películas</span></div>
-        <div class="bd"><h3>NanoCarbon + PPF</h3><p>Película NanoCarbon G5 e G20 no para-brisa, mais PPF nas quinas de porta, conchas das maçanetas e soleiras.</p></div>
-      </article>
-      <article class="work reveal" data-c="som">
-        <div class="ph"><img src="img/corsa-sedan.jpg" alt="Corsa Sedan com upgrade de som automotivo, amplificador, subwoofer e multimídia CarPlay" width="640" height="1136" loading="lazy" decoding="async"><span class="cat">Som & multimídia</span></div>
-        <div class="bd"><h3>Upgrade de som</h3><p>Amplificador 4×125 W Falcon, sub ativo 8" 250 W, médios Bomber e JBL, multimídia 7" CarPlay e chave canivete.</p></div>
-      </article>
       <article class="work reveal" data-c="chave">
-        <div class="ph"><img src="img/honda-pcx.jpg" alt="Honda PCX 2023 com smart key programada após perda de todas as chaves" width="640" height="1136" loading="lazy" decoding="async"><span class="cat">Chaves</span></div>
-        <div class="bd"><h3>Todas as chaves perdidas</h3><p>Programação de 2 smart keys (chaves presenciais) para a scooter da cliente. Problema resolvido.</p></div>
-      </article>
-      <article class="work reveal" data-c="acessorio">
-        <div class="ph"><img src="img/toyota-hilux.jpg" alt="Toyota Hilux 2025 com módulo de vidro elétrico plug and play instalado" width="640" height="1136" loading="lazy" decoding="async"><span class="cat">Acessórios</span></div>
-        <div class="bd"><h3>Módulo de vidro plug &amp; play</h3><p>Sobe e desce os vidros pelo controle, sem cortar fios originais, com todos os vidros automatizados.</p></div>
-      </article>
-      <article class="work reveal" data-c="pelicula">
-        <div class="ph"><img src="img/ford-bronco.jpg" alt="Ford Bronco com película solar G5 e G20 aplicada com corte computadorizado" width="640" height="1136" loading="lazy" decoding="async"><span class="cat">Películas</span></div>
-        <div class="bd"><h3>Película G5 + G20</h3><p>Corte computadorizado, películas de alto rendimento com garantia. Privacidade sem perder a visibilidade.</p></div>
-      </article>
-      <article class="work reveal" data-c="chave">
-        <div class="ph"><img src="img/vw-tcross.jpg" alt="Volkswagen T-Cross 2020 com cópia de chave canivete codificada" width="640" height="1136" loading="lazy" decoding="async"><span class="cat">Chaves</span></div>
-        <div class="bd"><h3>Cópia de chave canivete</h3><p>O veículo tinha só uma chave. Fizemos a reserva para mais segurança e comodidade do cliente.</p></div>
-      </article>
-      <article class="work reveal" data-c="chave">
-        <div class="ph"><img src="img/honda-adv.jpg" alt="Honda ADV 2024 com chave codificada programada na Very Crazy Sound System" width="640" height="1136" loading="lazy" decoding="async"><span class="cat">Chaves</span></div>
-        <div class="bd"><h3>Chegou de guincho, saiu rodando</h3><p>Chave programada e moto funcionando no mesmo atendimento.</p></div>
+        <div class="ph"><img src="img/palio-canivete.jpg" alt="Fiat Palio 2015 com chave canivete feita sem chave reserva" width="640" height="1136" loading="lazy" decoding="async"><span class="cat">Chaves</span></div>
+        <div class="bd"><h3>Palio sem chave reserva</h3><p>Fomos chamados para abrir o carro e fizemos uma chave canivete nova. Dica: tenha sempre uma reserva.</p></div>
       </article>
     </div>
     <div style="text-align:center;margin-top:44px" class="reveal">
       <a class="btn btn-ghost" href="https://www.instagram.com/verycrazysoundsystem/" target="_blank" rel="noopener">Ver mais no Instagram →</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pelicula">
+  <div class="wrap">
+    <span class="tag reveal">Película solar</span>
+    <h2 class="reveal">Escolha a película certa</h2>
+    <div class="pel-grid" style="grid-template-columns:minmax(0,560px)">
+      <div class="pel-card reveal">
+        <h3>Simulador de película</h3>
+        <p>Escolha a película e veja quanto o vidro escurece.</p>
+        <div class="sim-vidro">
+          <img src="img/fusca-pelicula.jpg" alt="Fusca visto através do vidro" loading="lazy">
+          <div class="pel" id="sim-pel" style="opacity:.75"></div>
+          <div class="moldura"></div>
+          <div class="info-luz"><b id="sim-luz">20%</b><span>da luz passa</span></div>
+        </div>
+        <div class="chips" id="sim-chips">
+          <button type="button" data-luz="5" data-op=".9">G5</button><button type="button" class="on" data-luz="20" data-op=".75">G20</button><button type="button" data-luz="35" data-op=".58">G35</button><button type="button" data-luz="50" data-op=".42">G50</button><button type="button" data-luz="70" data-op=".22">G70</button>
+        </div>
+        <p class="lei">Pela regra do Contran, o para-brisa e os vidros da frente precisam deixar passar a maior parte da luz. As películas mais escuras vão nos vidros de trás. Na loja a gente indica a certa para cada vidro.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -473,39 +643,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <div class="gl"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3A12 12 0 1 1 31.9 15l5.7-5.7A20 20 0 1 0 44 24c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8A12 12 0 0 1 31.9 15l5.7-5.7A20 20 0 0 0 6.3 14.7z"/><path fill="#4CAF50" d="M24 44a20 20 0 0 0 13.4-5.2l-6.2-5.2A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>69 avaliações no Google</div>
       </div>
       <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&query=Very+Crazy+Sound+System+Embu+das+Artes" target="_blank" rel="noopener">Ver avaliações no Google</a>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="duvidas">
-  <div class="wrap">
-    <span class="tag reveal">Perguntas frequentes</span>
-    <h2 class="reveal">Dúvidas sobre som, películas e chaves automotivas</h2>
-    <div class="faq">
-      <details class="faq-it reveal"><summary>Vocês aplicam película 3M?</summary><p>Sim. Somos aplicadores autorizados das películas 3M, incluindo a linha Color Stable com tecnologia NanoCarbon, nas tonalidades G5, G15 e G20, com corte computadorizado e garantia.</p></details>
-      <details class="faq-it reveal"><summary>O que é película antivandalismo?</summary><p>É uma película de segurança, como a PS12000, que aumenta a resistência dos vidros laterais e dificulta a quebra em tentativas de furto. Pode ser combinada com uma película solar por cima.</p></details>
-      <details class="faq-it reveal"><summary>Vocês fazem chave do carro ou da moto quando todas foram perdidas?</summary><p>Sim. Fazemos cópia de chave reserva, chave canivete e smart key (chave presencial), e programamos chaves novas mesmo quando todas as originais foram perdidas, em carros e motos.</p></details>
-      <details class="faq-it reveal"><summary>Instalam multimídia com CarPlay e Android Auto?</summary><p>Sim. Instalamos centrais multimídia com Apple CarPlay e Android Auto, câmera de ré e câmera frontal, para usar Waze, Google Maps e música na tela do carro.</p></details>
-      <details class="faq-it reveal"><summary>A instalação corta a fiação original do carro?</summary><p>Sempre que possível usamos equipamentos plug & play, como os módulos de vidro, que são ligados sem cortar os fios originais do veículo.</p></details>
-      <details class="faq-it reveal"><summary>Onde fica a loja e qual o horário?</summary><p>Ficamos na Rua Copenhaghen, 77, em Embu das Artes/SP. Atendemos de segunda a sexta, das 8h45 às 18h. Sábados e domingos a loja fica fechada. Atendemos clientes de Embu das Artes e região.</p></details>
-      <details class="faq-it reveal"><summary>Como peço um orçamento?</summary><p>Pelo WhatsApp (11) 99918-6461 ou pelo telefone (11) 4782-5762. Envie o modelo e o ano do veículo e o serviço que procura.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="sec contact" id="contato">
-  <div class="wrap">
-    <div>
-      <span class="tag reveal">Fale com a gente</span>
-      <h2 class="reveal">Contato & localização</h2>
-      <div class="info">
-        <div class="info-it reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
-          <div><h4>Endereço</h4><a href="https://www.google.com/maps/dir/?api=1&destination=Very+Crazy+Sound+System+Rua+Copenhaghen+77+Embu+das+Artes" target="_blank" rel="noopener">Rua Copenhaghen, 77 — Embu das Artes/SP<br>CEP 06810-320</a></div></div>
-        <div class="info-it reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
-          <div><h4>Telefones</h4><a href="https://wa.me/5511999186461" target="_blank" rel="noopener">(11) 99918-6461 · WhatsApp</a><br><a href="tel:+551147825762">(11) 4782-5762</a></div></div>
-        <div class="info-it reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-          <div><h4>Horários</h4><div class="hours"><span>Seg a Sex</span><span>8h45 às 18h</span><span>Sáb e Dom</span><span>Fechado</span></div></div></div>
-      </div>
     </div>
     <div class="map reveal">
       <iframe title="Mapa Very Crazy Sound System" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
@@ -578,6 +715,90 @@ const ioReels = new IntersectionObserver(es => es.forEach(e => {
 }), {rootMargin: '600px 0px'});
 const secReels = document.querySelector('.reels');
 if (secReels) ioReels.observe(secReels);
+// ===== Atualização dez/2026 =====
+// 1. fotos do topo em sequência
+(() => {
+  const ims = [...document.querySelectorAll('.hero-media img')]; let i = 0;
+  if (ims.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(() => { ims[i].classList.remove('on'); i = (i + 1) % ims.length; ims[i].classList.add('on'); }, 6000);
+})();
+
+// 3. aberto agora (seg a sex, 8h45 às 18h, horário de Brasília; feriados não entram)
+(() => {
+  const el = document.getElementById('aberto'); if (!el) return;
+  const atualizar = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone:'America/Sao_Paulo', weekday:'short', hour:'numeric', minute:'numeric', hourCycle:'h23'}).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const dia = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), min = +p.hour * 60 + +p.minute;
+    const util = dia >= 1 && dia <= 5, abre = 8 * 60 + 45, fecha = 18 * 60;
+    let txt, sim = false;
+    if (util && min >= abre && min < fecha) { sim = true; txt = 'Aberto agora · até 18h'; }
+    else if (util && min < abre) txt = 'Fechado · abre hoje às 8h45';
+    else if (dia >= 1 && dia <= 4) txt = 'Fechado · abre amanhã às 8h45';
+    else txt = 'Fechado · abre segunda às 8h45';
+    el.classList.toggle('sim', sim); el.querySelector('span').textContent = txt;
+  };
+  atualizar(); setInterval(atualizar, 60000);
+})();
+
+// 5. orçamento rápido
+(() => {
+  const f = document.getElementById('orc'); if (!f) return;
+  const esc = {};
+  f.querySelectorAll('.chips').forEach(g => g.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    esc[g.dataset.campo] = b.textContent.trim();
+    if (g.dataset.campo === 'servico') f.querySelectorAll('.extra').forEach(x => x.hidden = x.dataset.para !== esc.servico);
+  }));
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const modelo = f.querySelector('#orc-modelo').value.trim(), ano = f.querySelector('#orc-ano').value.trim(), obs = f.querySelector('#orc-obs').value.trim();
+    const erro = f.querySelector('#orc-erro');
+    if (!esc.servico) return erro.textContent = 'Escolha o serviço.';
+    if (!modelo) return erro.textContent = 'Informe o modelo do veículo.';
+    erro.textContent = '';
+    const l = ['Olá! Vim pelo site e gostaria de um orçamento.', '', '*Serviço:* ' + esc.servico];
+    if (esc.servico === 'Película solar' && esc.vidros) l.push('*Vidros:* ' + esc.vidros);
+    if (esc.servico === 'Chaves codificadas' && esc.chave) l.push('*Chave:* ' + esc.chave);
+    l.push('*Veículo:* ' + [esc.veiculo, modelo, ano].filter(Boolean).join(' · '));
+    if (obs) l.push('*Detalhes:* ' + obs);
+    window.open('https://wa.me/5511999186461?text=' + encodeURIComponent(l.join('\n')), '_blank', 'noopener');
+  });
+})();
+
+// 2. antes e depois
+(() => {
+  const ad = document.getElementById('ad'); if (!ad) return;
+  const mover = x => { const r = ad.getBoundingClientRect(); ad.style.setProperty('--p', Math.max(0, Math.min(100, (x - r.left) / r.width * 100)) + '%'); };
+  let arr = false;
+  ad.addEventListener('pointerdown', e => { arr = true; ad.setPointerCapture(e.pointerId); mover(e.clientX); });
+  ad.addEventListener('pointermove', e => arr && mover(e.clientX));
+  ad.addEventListener('pointerup', () => arr = false);
+})();
+
+// 6. simulador de película
+(() => {
+  const g = document.getElementById('sim-chips'); if (!g) return;
+  g.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    document.getElementById('sim-pel').style.opacity = b.dataset.op;
+    document.getElementById('sim-luz').textContent = b.dataset.luz + '%';
+  });
+})();
+
+// 7. avaliações passam sozinhas
+(() => {
+  const t = document.getElementById('rev-trilho'); if (!t) return;
+  let parado = false;
+  ['pointerenter','touchstart','focusin'].forEach(ev => t.addEventListener(ev, () => parado = true, {passive:true}));
+  setInterval(() => {
+    if (parado || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const c = t.querySelector('.rev-card'); if (!c) return;
+    const fim = t.scrollLeft + t.clientWidth >= t.scrollWidth - 5;
+    t.scrollTo({left: fim ? 0 : t.scrollLeft + c.offsetWidth + 16, behavior: 'smooth'});
+  }, 4500);
+})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7575ad85cef04e5e9e684d9bafff68e2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
